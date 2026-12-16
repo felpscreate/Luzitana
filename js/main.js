@@ -17,28 +17,38 @@ const CONTATOS_LUZITANA={ar:{nome:"Luzitana Ar",telefoneFormatado:window.LUZITAN
  });
 })();
 
-/* CENTRAL REVIEWS: two independent, continuously moving rows (3 reviews each). */
+/* MOBILE ONLY: avaliações em duas faixas horizontais com movimento contínuo. */
 (function(){
+ const media=window.matchMedia('(max-width:768px)');
  function init(){
+  if(!media.matches)return;
   const grid=document.querySelector('#avaliacoes .reviews-grid');
-  if(!grid||grid.dataset.autoSlider==='true')return;
-  const cards=Array.from(grid.querySelectorAll('.review-card'));
-  if(cards.length<6)return;
-  grid.dataset.autoSlider='true';
+  if(!grid||grid.dataset.mobileMarquee==='true')return;
+  const cards=Array.from(grid.querySelectorAll(':scope > .review-card'));
+  if(cards.length!==6)return;
+  grid.dataset.mobileMarquee='true';
   grid.classList.add('reviews-auto-slider');
   grid.innerHTML='';
-  [cards.slice(0,3),cards.slice(3,6)].forEach((group,rowIndex)=>{
-   const row=document.createElement('div');row.className='reviews-marquee-row';
-   const track=document.createElement('div');track.className='reviews-marquee-track'+(rowIndex===1?' reverse':'');
+  [cards.slice(0,3),cards.slice(3,6)].forEach((group,index)=>{
+   const row=document.createElement('div');
+   row.className='reviews-marquee-row';
+   row.setAttribute('aria-label',index===0?'Avaliações da Luzitana Ar':'Avaliações da Luzitana Assistência');
+   const track=document.createElement('div');
+   track.className='reviews-marquee-track'+(index===1?' reverse':'');
    group.forEach(card=>track.appendChild(card));
    group.forEach(card=>{
-    const clone=card.cloneNode(true);clone.classList.remove('reveal','is-visible');clone.setAttribute('aria-hidden','true');clone.setAttribute('tabindex','0');
+    const clone=card.cloneNode(true);
+    clone.classList.remove('reveal','is-visible');
+    clone.setAttribute('aria-hidden','true');
+    clone.setAttribute('tabindex','-1');
+    clone.querySelectorAll('[tabindex]').forEach(el=>el.setAttribute('tabindex','-1'));
     clone.addEventListener('click',()=>card.click());
-    clone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
     track.appendChild(clone);
    });
-   row.appendChild(track);grid.appendChild(row);
+   row.appendChild(track);
+   grid.appendChild(row);
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ media.addEventListener?.('change',()=>{if(media.matches)location.reload();});
 })();
