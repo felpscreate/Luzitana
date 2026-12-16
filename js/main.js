@@ -50,5 +50,4 @@ const CONTATOS_LUZITANA={ar:{nome:"Luzitana Ar",telefoneFormatado:window.LUZITAN
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- media.addEventListener?.('change',()=>{if(media.matches)location.reload();});
 })();
