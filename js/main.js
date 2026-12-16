@@ -13,6 +13,32 @@ const CONTATOS_LUZITANA={ar:{nome:"Luzitana Ar",telefoneFormatado:window.LUZITAN
   back.querySelector('button').addEventListener('click',close);back.addEventListener('click',e=>{if(e.target===back)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   document.querySelectorAll('.review-card').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>show(card.querySelector('.review-top strong')?.textContent||'Avaliação',card.querySelector('p')?.textContent||'');card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
   document.querySelectorAll('.pillar-item').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>show(card.querySelector('h3')?.textContent||'Diferencial',card.querySelector('p')?.textContent||'');card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
-  if(!document.querySelector('.mobile-contact-fab')){const fab=document.createElement('button');fab.type='button';fab.className='mobile-contact-fab';fab.setAttribute('aria-label','Fale conosco');fab.textContent='WA';fab.addEventListener('click',()=>{const modal=document.getElementById('modal-contato');if(modal){modal.classList.add('open');document.body.style.overflow='hidden';}});document.body.appendChild(fab);}
+  if(!document.querySelector('.mobile-contact-fab')){const fab=document.createElement('button');fab.type='button';fab.className='mobile-contact-fab';fab.setAttribute('aria-label','Fale conosco');fab.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.03 3.2A12.74 12.74 0 0 0 5.08 22.42L3.5 28.8l6.55-1.53A12.7 12.7 0 1 0 16.03 3.2Zm0 2.34a10.36 10.36 0 0 1 8.8 15.84 10.37 10.37 0 0 1-13.82 3.48l-.46-.27-3.62.85.87-3.5-.3-.49A10.39 10.39 0 0 1 16.03 5.54Zm-4.2 5.35c-.2 0-.52.08-.8.38-.28.31-1.05 1.03-1.05 2.5 0 1.48 1.08 2.92 1.23 3.12.15.2 2.08 3.34 5.17 4.55 2.57 1.01 3.09.8 3.65.76.56-.04 1.8-.74 2.05-1.45.25-.72.25-1.33.18-1.45-.08-.13-.28-.2-.59-.36-.3-.15-1.8-.89-2.08-.99-.28-.1-.48-.1-.69.15-.2.31-.79.99-.97 1.2-.2.2-.36.23-.66.08-.31-.16-1.29-.48-2.45-1.51-.91-.81-1.52-1.81-1.7-2.12-.18-.3-.02-.47.14-.62.14-.18.31-.36.46-.54.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.54-.08-.15-.69-1.66-.94-2.27-.25-.6-.5-.52-.69-.53h-.59Z"/></svg>;fab.addEventListener('click',()=>{const modal=document.getElementById('modal-contato');if(modal){modal.classList.add('open');document.body.style.overflow='hidden';}});document.body.appendChild(fab);}
  });
+})();
+
+/* CENTRAL REVIEWS: two independent, continuously moving rows (3 reviews each). */
+(function(){
+ function init(){
+  const grid=document.querySelector('#avaliacoes .reviews-grid');
+  if(!grid||grid.dataset.autoSlider==='true')return;
+  const cards=Array.from(grid.querySelectorAll('.review-card'));
+  if(cards.length<6)return;
+  grid.dataset.autoSlider='true';
+  grid.classList.add('reviews-auto-slider');
+  grid.innerHTML='';
+  [cards.slice(0,3),cards.slice(3,6)].forEach((group,rowIndex)=>{
+   const row=document.createElement('div');row.className='reviews-marquee-row';
+   const track=document.createElement('div');track.className='reviews-marquee-track'+(rowIndex===1?' reverse':'');
+   group.forEach(card=>track.appendChild(card));
+   group.forEach(card=>{
+    const clone=card.cloneNode(true);clone.classList.remove('reveal','is-visible');clone.setAttribute('aria-hidden','true');clone.setAttribute('tabindex','0');
+    clone.addEventListener('click',()=>card.click());
+    clone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
+    track.appendChild(clone);
+   });
+   row.appendChild(track);grid.appendChild(row);
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
