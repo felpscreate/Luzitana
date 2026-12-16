@@ -54,3 +54,57 @@
 @keyframes centralWppFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 
 @media(max-width:768px){.mobile-contact-fab{transition:transform .25s ease,box-shadow .25s ease;animation:centralWppPulse 5s ease-in-out infinite,centralWppFloat 2.8s ease-in-out infinite}}
+
+/* CARROSSEL DE AVALIAÇÕES — EXCLUSIVO PARA MOBILE */
+@media(max-width:768px){
+ #avaliacoes .reviews-auto-slider{
+  display:flex!important;flex-direction:column!important;gap:16px!important;
+  width:100%;overflow:hidden!important;
+ }
+ #avaliacoes .reviews-marquee-row{width:100%;overflow:hidden;position:relative}
+ #avaliacoes .reviews-marquee-track{
+  display:flex!important;flex-wrap:nowrap!important;align-items:stretch;
+  gap:12px!important;width:max-content!important;
+  animation:centralReviewsMobileSlide 30s linear infinite;
+  will-change:transform;
+ }
+ #avaliacoes .reviews-marquee-track.reverse{animation-direction:reverse;animation-duration:34s}
+ #avaliacoes .reviews-auto-slider .review-card{
+  display:flex!important;flex:0 0 clamp(190px,58vw,220px)!important;
+  width:clamp(190px,58vw,220px)!important;min-width:clamp(190px,58vw,220px)!important;
+  min-height:174px!important;height:auto!important;padding:14px!important;
+  flex-direction:column!important;align-items:flex-start!important;text-align:left!important;
+  overflow:hidden!important;border:1px solid rgba(244,180,0,.25)!important;
+  border-radius:13px!important;background:#061c3b!important;
+  color:#fff!important;box-shadow:0 8px 20px rgba(6,28,59,.18)!important;
+ }
+ #avaliacoes .review-card .review-top{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  gap:7px!important;width:100%;margin-bottom:7px!important;
+ }
+ #avaliacoes .review-card .review-avatar{display:none!important}
+ #avaliacoes .review-card .review-top strong{font-size:.68rem!important;line-height:1.25!important;color:#fff!important;text-align:left!important}
+ #avaliacoes .review-card .review-top span{color:rgba(255,255,255,.65)!important}
+ #avaliacoes .review-card .review-google{display:none!important}
+ #avaliacoes .review-card .review-stars{display:block!important;font-size:.72rem!important;letter-spacing:.04em!important;color:#f4b400!important;margin:0 0 6px!important}
+ #avaliacoes .review-card p{
+  display:-webkit-box!important;-webkit-line-clamp:4!important;-webkit-box-orient:vertical!important;
+  overflow:hidden!important;color:rgba(255,255,255,.9)!important;font-size:.66rem!important;
+  line-height:1.45!important;font-style:normal!important;text-align:left!important;
+  margin:0 0 8px!important;
+ }
+ #avaliacoes .review-card .review-tag{
+  display:inline-block!important;max-width:100%;font-size:.54rem!important;line-height:1.2!important;
+  color:#ffe28a!important;background:rgba(244,180,0,.12)!important;
+  border:1px solid rgba(244,180,0,.28)!important;padding:4px 7px!important;
+  white-space:normal!important;margin-top:auto!important;
+ }
+ #avaliacoes .reviews-marquee-track:hover{animation-play-state:paused}
+}
+@keyframes centralReviewsMobileSlide{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+ @media(max-width:768px){#avaliacoes .reviews-marquee-track{animation:none!important;overflow-x:auto}}
+}
