@@ -105,6 +105,4 @@
  from{transform:translateX(0)}
  to{transform:translateX(-50%)}
 }
-@media(prefers-reduced-motion:reduce){
- @media(max-width:768px){#avaliacoes .reviews-marquee-track{animation:none!important;overflow-x:auto}}
-}
+@media(prefers-reduced-motion:reduce) and (max-width:768px){#avaliacoes .reviews-marquee-track{animation:none!important;overflow-x:auto}}
