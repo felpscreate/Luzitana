@@ -1,1 +1,680 @@
-const _a=window.LUZITANA_CONFIG&&window.LUZITANA_CONFIG.assistencia.whatsapp||"555133431879",_b="(max-width:640px)",_c=["Capa1.png","Capa1.jpg","Capa1.JPG","Capa2.png","Capa2.jpg","Capa2.JPG"],_d=["Serviço para equipamentos que não gelam,fazem ruído,vazam água ou apresentam falhas elétricas.","Atendimento para falhas de centrifugação,enchimento,drenagem,vibração,painel e motor.","Diagnóstico para falhas na lavagem,secagem,aquecimento,travamentos,painel e ciclos incompletos.","Manutenção para equipamentos que não aquecem,não giram,fazem ruído ou apresentam falhas no ciclo de secagem.","Troca de filtros,manutenção,vazamentos,baixa pressão,falhas no resfriamento e higienização.","Fornecimento de peças,manutenção preventiva e corretiva para prolongar a vida útil dos eletrodomésticos."],_e=["Agendamos visita técnica em até 24 horas para resolver o problema o mais rápido possível.","Trabalhamos com preço justo e formas de pagamento facilitadas.","Orçamento transparente e garantia sobre o serviço realizado para sua tranquilidade."];function _f(){return window.matchMedia(_b).matches}function _g(e){return"https://wa.me/"+_a+"?text="+encodeURIComponent(e)}function _h(e){const t=new FormData(e);return["Olá,vim pelo site e gostaria de atendimento da Luzitana.","Nome:"+(t.get("name")||"-"),"Telefone:"+(t.get("phone")||"-"),"E-mail:"+(t.get("email")||"-"),"Serviço:"+(t.get("service")||"-"),"Mensagem:"+(t.get("message")||"-")].join("\n")}function _i(e,t=!1){const n=_h(e);window.open(_g(n),"_blank","noopener"),t&&e.reset()}function _j(e,t,n){let a=0;!function o(){if(a>=e.length)return void n?.();const r=e[a++],i=new Image;i.onload=()=>t(r,o),i.onerror=o,i.src=r}()}function _k(){const e=document.querySelector("#heroBackground"),t=[];_j(_c,(n,a)=>{if(!e)return;const o=document.createElement("div");o.className="B",o.innerHTML=`<img src="${n}" alt="Luzitana Assistência Técnica">`,e.appendChild(o),t.push(o),a()},()=>{if(!t.length)return;let e=0;t[0].classList.add("am"),t.length>1&&setInterval(()=>{t[e].classList.remove("am"),e=(e+1)%t.length,t[e].classList.add("am")},6e3)})}function _l(){const e=document.querySelector(".J"),t=document.querySelector("#navLinks");e&&t&&(e.addEventListener("click",()=>{const n=t.classList.toggle("aE");e.setAttribute("aria-expanded",String(n))}),t.querySelectorAll("a").forEach(n=>{n.addEventListener("click",()=>{t.classList.remove("aE"),e.setAttribute("aria-expanded","false")})}))}function _m(){const e=new IntersectionObserver(t=>{t.forEach(t=>{t.isIntersecting&&(t.target.classList.add("aH"),e.unobserve(t.target))})},{threshold:.12});document.querySelectorAll(".aq").forEach(t=>e.observe(t))}function _n(e){e&&(e.classList.add("aE"),e.setAttribute("aria-hidden","false"))}function _o(e){e&&(e.classList.remove("aE"),e.setAttribute("aria-hidden","true"))}function _p(){const e=document.querySelector("#mobileInfoPopup"),t=document.querySelector("#mobileBudgetPopup"),n=document.querySelector("#mobilePopupTitle"),a=document.querySelector("#mobilePopupText"),o=document.querySelector(".l"),r=document.querySelector("#floatOptions"),i=document.querySelector("#budgetOption"),c=document.querySelector("#mobileBudgetForm");function l(t,o){_f()&&(n.textContent=t,a.textContent=o,_n(e))}document.querySelectorAll(".y").forEach(e=>{e.addEventListener("click",t=>{(t.target===e||t.target.classList.contains("d"))&&_o(e)})}),document.querySelectorAll("#servicos .az").forEach((e,t)=>{e.addEventListener("click",()=>{l(e.querySelector("h3")?.textContent||"Serviço",_d[t]||e.querySelector("p")?.textContent||"")})}),document.querySelectorAll("#diferenciais .az").forEach((e,t)=>{e.addEventListener("click",()=>{l(e.querySelector("h3")?.textContent||"Diferencial",_e[t]||e.querySelector("p")?.textContent||"")})}),o?.addEventListener("click",e=>{_f()&&(e.preventDefault(),r?.classList.toggle("aE"))}),i?.addEventListener("click",()=>{r?.classList.remove("aE"),_n(t)}),c?.addEventListener("submit",e=>{e.preventDefault(),_i(c,!0),_o(t)})}function _q(){const e=window.matchMedia(_b),t=document.querySelector(".L"),n=Array.from(document.querySelectorAll(".L .ar"));if(!t||!n.length)return;let a,o=0;const r=document.createElement("button");function i(e){n.forEach((t,n)=>{t.classList.toggle("p",n===e)})}function c(){o=(o+1)%n.length,i(o)}function l(){if(e.matches)return i(o),r.style.display="inline-flex",void(a||(a=setInterval(c,5200)));n.forEach(e=>e.classList.remove("p")),r.style.display="none",clearInterval(a),a=null}r.className="N",r.type="button",r.textContent="Próximo",t.insertAdjacentElement("afterend",r),r.addEventListener("click",c),e.addEventListener("change",l),l()}function _r(){const e=document.querySelector("#leadForm");e&&e.addEventListener("submit",t=>{t.preventDefault(),_i(e)})}function _s(){_k(),_l(),_m(),_r(),_p()}document.addEventListener("DOMContentLoaded",_s),window.addEventListener("scroll",()=>{var e=document.querySelector(".ap");e&&e.classList.toggle("scrolled",window.scrollY>40)},{passive:!0}),function(){var e=document.querySelector(".ax"),t=document.querySelector(".ap");function n(){if(t&&t.classList.toggle("scrolled",window.scrollY>40),e){var n=e.getBoundingClientRect(),a=Math.min(1,Math.max(0,(window.innerHeight-n.top)/(window.innerHeight+n.height)));e.style.setProperty("--dash",560*a+"px")}}window.addEventListener("scroll",n,{passive:!0}),window.addEventListener("touchmove",n,{passive:!0}),n()}(),function(){if(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){var e=document.createElement("div");e.className="lz-glow",e.setAttribute("aria-hidden","true"),document.body.appendChild(e);var t=innerWidth/2,n=innerHeight/2,a=t,o=n,r=null;document.addEventListener("pointermove",function(a){a.pointerType&&"mouse"!==a.pointerType||(t=a.clientX,n=a.clientY,e.classList.add("on"),r||(r=requestAnimationFrame(i)))},{passive:!0}),document.addEventListener("pointerleave",function(){e.classList.remove("on")})}function i(){a+=.08*(t-a),o+=.08*(n-o),e.style.transform="translate("+a+"px,"+o+"px)",r=Math.abs(t-a)>.5||Math.abs(n-o)>.5?requestAnimationFrame(i):null}}(),function(){var e=document.getElementById("lzchat-a");if(e){var t=document.getElementById("lzchat-a-opts"),n=document.getElementById("lzchat-a-form"),a=document.getElementById("lzchat-a-selected"),o=document.getElementById("lzchat-a-outro-wrap"),r=document.getElementById("lzchat-a-outro"),i=document.getElementById("lzchat-a-name"),c="";document.getElementById("lzchat-a-close").addEventListener("click",s),document.getElementById("lzchat-a-back").addEventListener("click",function(){n.hidden=!0,t.hidden=!1}),t.querySelectorAll(".lzchat-a-opt").forEach(function(e){e.addEventListener("click",function(){c=e.getAttribute("data-problem"),a.textContent="outro"===c?"Outro problema":c,o.hidden="outro"!==c,t.hidden=!0,n.hidden=!1,("outro"===c?r:i).focus()})}),n.addEventListener("submit",function(e){e.preventDefault();var t=i.value.trim();if(t){var n=c;"outro"===c&&(n=r.value.trim()||"Outro problema com meu eletrodoméstico.",/[.!?]$/.test(n)||(n+="."));var a="Olá! Meu nome é "+t+". "+n+" Podem me ajudar?";window.open("https://wa.me/"+_a+"?text="+encodeURIComponent(a),"_blank","noopener"),s()}else i.focus()});var l=document.querySelector("a.l");l&&l.addEventListener("click",function(t){t.preventDefault(),t.stopImmediatePropagation(),e.hidden=!e.hidden},!0)}function s(){e.hidden=!0}}(),function(){var e=document.getElementById("orcModal"),t=document.getElementById("orcForm");function n(t){t&&t.preventDefault(),e.classList.add("open"),e.setAttribute("aria-hidden","false")}function a(){e.classList.remove("open"),e.setAttribute("aria-hidden","true")}e&&t&&(document.querySelectorAll("[data-abrir-orcamento]").forEach(function(e){e.addEventListener("click",n)}),document.querySelectorAll("[data-fechar-orcamento]").forEach(function(e){e.addEventListener("click",a)}),e.addEventListener("click",function(t){t.target===e&&a()}),document.addEventListener("keydown",function(e){"Escape"===e.key&&a()}),t.addEventListener("submit",function(e){e.preventDefault();var n=new FormData(t),o=["Olá, gostaria de solicitar um orçamento com a Luzitana Assistência.","Nome: "+(n.get("name")||"-"),"Telefone: "+(n.get("phone")||"-"),"E-mail: "+(n.get("email")||"-"),"Serviço: "+(n.get("service")||"-"),"Mensagem: "+(n.get("message")||"-")].join("\n");window.open("https://wa.me/"+_a+"?text="+encodeURIComponent(o),"_blank","noopener"),a(),t.reset()}))}(),function(){var e=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;!function(t,n,a,o){if(t)if(!e&&"IntersectionObserver"in window){var r=!1,i=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting&&!r){r=!0,i.disconnect();var c=null;requestAnimationFrame(function e(r){c||(c=r);var i=Math.min((r-c)/o,1),l=1-Math.pow(1-i,3);t.textContent=a(n*l),i<1?requestAnimationFrame(e):t.textContent=a(n)})}})},{threshold:.35});i.observe(t)}else t.textContent=a(n)}(document.querySelector(".M"),1e3,function(e){return"★ +"+Math.round(e)+" avaliações"},1800);var t=document.querySelector(".L");if(t){var n=Array.prototype.slice.call(t.querySelectorAll(".ar")).filter(function(e){return"true"!==e.getAttribute("aria-hidden")});if(!(n.length<2)){t.classList.add("lz-carousel"),n.forEach(function(e){e.classList.add("lz-slide")});var a=document.createElement("button");a.type="button",a.className="lz-car-btn lz-car-prev",a.setAttribute("aria-label","Depoimento anterior"),a.textContent="‹";var o=document.createElement("button");o.type="button",o.className="lz-car-btn lz-car-next",o.setAttribute("aria-label","Próximo depoimento"),o.textContent="›";var r=document.createElement("div");r.className="lz-car-dots";var i=0,c=null;n.forEach(function(e,t){var n=document.createElement("button");n.type="button",n.className="lz-car-dot",n.setAttribute("aria-label","Ir para depoimento "+(t+1)),n.addEventListener("click",function(){s(t),d()}),r.appendChild(n)}),t.appendChild(a),t.appendChild(o),t.appendChild(r),a.addEventListener("click",function(){s(i-1),d()}),o.addEventListener("click",function(){s(i+1),d()}),t.addEventListener("mouseenter",function(){c&&clearInterval(c)}),t.addEventListener("mouseleave",d);var l=null;t.addEventListener("touchstart",function(e){l=e.touches[0].clientX},{passive:!0}),t.addEventListener("touchend",function(e){if(null!==l){var t=e.changedTouches[0].clientX-l;Math.abs(t)>40&&(s(i+(t<0?1:-1)),d()),l=null}},{passive:!0}),s(0),d()}}function s(e){i=(e+n.length)%n.length,n.forEach(function(e,t){var a=t-i;a>n.length/2&&(a-=n.length),a<-n.length/2&&(a+=n.length),e.setAttribute("data-pos",String(a)),e.classList.toggle("active",t===i)}),Array.prototype.forEach.call(r.children,function(e,t){e.classList.toggle("active",t===i)})}function d(){c&&clearInterval(c),e||(c=setInterval(function(){s(i+1)},4e3))}}();
+const _a = (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.assistencia.whatsapp) || "555133431879";
+const _b = "(max-width:640px)";
+const _c = [
+  "Capa1.png",
+  "Capa1.jpg",
+  "Capa1.JPG",
+  "Capa2.png",
+  "Capa2.jpg",
+  "Capa2.JPG",
+];
+const _d = [
+  "Serviço para equipamentos que não gelam,fazem ruído,vazam água ou apresentam falhas elétricas.",
+  "Atendimento para falhas de centrifugação,enchimento,drenagem,vibração,painel e motor.",
+  "Diagnóstico para falhas na lavagem,secagem,aquecimento,travamentos,painel e ciclos incompletos.",
+  "Manutenção para equipamentos que não aquecem,não giram,fazem ruído ou apresentam falhas no ciclo de secagem.",
+  "Troca de filtros,manutenção,vazamentos,baixa pressão,falhas no resfriamento e higienização.",
+  "Fornecimento de peças,manutenção preventiva e corretiva para prolongar a vida útil dos eletrodomésticos.",
+];
+const _e = [
+  "Agendamos visita técnica em até 24 horas para resolver o problema o mais rápido possível.",
+  "Trabalhamos com preço justo e formas de pagamento facilitadas.",
+  "Orçamento transparente e garantia sobre o serviço realizado para sua tranquilidade.",
+];
+function _f() {
+  return window.matchMedia(_b).matches;
+}
+function _g(message) {
+  return "https://wa.me/" + _a + "?text=" + encodeURIComponent(message);
+}
+function _h(_t) {
+  const data = new FormData(_t);
+  return [
+    "Olá,vim pelo site e gostaria de atendimento da Luzitana.",
+    "Nome:" + (data.get("name") || "-"),
+    "Telefone:" + (data.get("phone") || "-"),
+    "E-mail:" + (data.get("email") || "-"),
+    "Serviço:" + (data.get("service") || "-"),
+    "Mensagem:" + (data.get("message") || "-"),
+  ].join("\n");
+}
+function _i(_t, _u = false) {
+  const message = _h(_t);
+  window.open(_g(message), "_blank", "noopener");
+  if (_u) {
+    _t.reset();
+  }
+}
+function _j(_v, _w, _x) {
+  let index = 0;
+  function _y() {
+    if (index >= _v.length) {
+      _x?.();
+      return;
+    }
+    const src = _v[index++];
+    const img = new Image();
+    img.onload = () => _w(src, _y);
+    img.onerror = _y;
+    img.src = src;
+  }
+  _y();
+}
+function _k() {
+  const _z = document.querySelector("#heroBackground");
+  const _A = [];
+  _j(
+    _c,
+    (src, next) => {
+      if (!_z) return;
+      const slide = document.createElement("div");
+      slide.className = "B";
+      slide.innerHTML = `<img src="${src}" alt="Luzitana Assistência Técnica">`;
+      _z.appendChild(slide);
+      _A.push(slide);
+      next();
+    },
+    () => {
+      if (!_A.length) return;
+      let _B = 0;
+      _A[0].classList.add("am");
+      if (_A.length > 1) {
+        setInterval(() => {
+          _A[_B].classList.remove("am");
+          _B = (_B + 1) % _A.length;
+          _A[_B].classList.add("am");
+        }, 6000);
+      }
+    },
+  );
+}
+function _l() {
+  const _C = document.querySelector(".J");
+  const _D = document.querySelector("#navLinks");
+  if (!_C || !_D) return;
+  _C.addEventListener("click", () => {
+    const isOpen = _D.classList.toggle("aE");
+    _C.setAttribute("aria-expanded", String(isOpen));
+  });
+  _D.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      _D.classList.remove("aE");
+      _C.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+function _m() {
+  const _E = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("aH");
+          _E.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll(".aq").forEach((item) => _E.observe(item));
+}
+function _n(popup) {
+  if (!popup) return;
+  popup.classList.add("aE");
+  popup.setAttribute("aria-hidden", "false");
+}
+function _o(popup) {
+  if (!popup) return;
+  popup.classList.remove("aE");
+  popup.setAttribute("aria-hidden", "true");
+}
+function _p() {
+  const _F = document.querySelector("#mobileInfoPopup");
+  const _G = document.querySelector("#mobileBudgetPopup");
+  const _H = document.querySelector("#mobilePopupTitle");
+  const _I = document.querySelector("#mobilePopupText");
+  const _J = document.querySelector(".l");
+  const _K = document.querySelector("#floatOptions");
+  const _L = document.querySelector("#budgetOption");
+  const _M = document.querySelector("#mobileBudgetForm");
+  function _N(title, text) {
+    if (!_f()) return;
+    _H.textContent = title;
+    _I.textContent = text;
+    _n(_F);
+  }
+  document.querySelectorAll(".y").forEach((popup) => {
+    popup.addEventListener("click", (event) => {
+      if (event.target === popup || event.target.classList.contains("d")) {
+        _o(popup);
+      }
+    });
+  });
+  document.querySelectorAll("#servicos .az").forEach((card, index) => {
+    card.addEventListener("click", () => {
+      const title = card.querySelector("h3")?.textContent || "Serviço";
+      const text = _d[index] || card.querySelector("p")?.textContent || "";
+      _N(title, text);
+    });
+  });
+  document.querySelectorAll("#diferenciais .az").forEach((card, index) => {
+    card.addEventListener("click", () => {
+      const title = card.querySelector("h3")?.textContent || "Diferencial";
+      const text = _e[index] || card.querySelector("p")?.textContent || "";
+      _N(title, text);
+    });
+  });
+  _J?.addEventListener("click", (event) => {
+    if (!_f()) return;
+    event.preventDefault();
+    _K?.classList.toggle("aE");
+  });
+  _L?.addEventListener("click", () => {
+    _K?.classList.remove("aE");
+    _n(_G);
+  });
+  _M?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    _i(_M, true);
+    _o(_G);
+  });
+}
+function _q() {
+  const _Q = window.matchMedia(_b);
+  const _O = document.querySelector(".L");
+  const _P = Array.from(document.querySelectorAll(".L .ar"));
+  if (!_O || !_P.length) return;
+  let _R = 0;
+  let _S;
+  const _T = document.createElement("button");
+  _T.className = "N";
+  _T.type = "button";
+  _T.textContent = "Próximo";
+  _O.insertAdjacentElement("afterend", _T);
+  function _W(index) {
+    _P.forEach((card, cardIndex) => {
+      card.classList.toggle("p", cardIndex === index);
+    });
+  }
+  function _V() {
+    _R = (_R + 1) % _P.length;
+    _W(_R);
+  }
+  function _U() {
+    if (_Q.matches) {
+      _W(_R);
+      _T.style.display = "inline-flex";
+      if (!_S) {
+        _S = setInterval(_V, 5200);
+      }
+      return;
+    }
+    _P.forEach((card) => card.classList.remove("p"));
+    _T.style.display = "none";
+    clearInterval(_S);
+    _S = null;
+  }
+  _T.addEventListener("click", _V);
+  _Q.addEventListener("change", _U);
+  _U();
+}
+function _r() {
+  const form = document.querySelector("#leadForm");
+  if (!form) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    _i(form);
+  });
+}
+function _s() {
+  _k();
+  _l();
+  _m();
+  _r();
+  _p();
+}
+document.addEventListener("DOMContentLoaded", _s);
+window.addEventListener(
+  "scroll",
+  () => {
+    var n = document.querySelector(".ap");
+    if (n) n.classList.toggle("scrolled", window.scrollY > 40);
+  },
+  { passive: true },
+);
+
+(function () {
+  var ax = document.querySelector(".ax");
+  var nav = document.querySelector(".ap");
+  function onScroll() {
+    if (nav) nav.classList.toggle("scrolled", window.scrollY > 40);
+    if (ax) {
+      var r = ax.getBoundingClientRect();
+      var prog = Math.min(
+        1,
+        Math.max(
+          0,
+          (window.innerHeight - r.top) / (window.innerHeight + r.height),
+        ),
+      );
+      ax.style.setProperty("--dash", prog * 560 + "px");
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("touchmove", onScroll, { passive: true });
+  onScroll();
+})();
+
+/* Interactive Mouse-Following Glow */
+(function () {
+  if (
+    !window.matchMedia ||
+    !window.matchMedia("(hover:hover) and (pointer:fine)").matches
+  )
+    return;
+  var g = document.createElement("div");
+  g.className = "lz-glow";
+  g.setAttribute("aria-hidden", "true");
+  document.body.appendChild(g);
+  var tx = innerWidth / 2,
+    ty = innerHeight / 2,
+    x = tx,
+    y = ty,
+    raf = null;
+  function loop() {
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    g.style.transform = "translate(" + x + "px," + y + "px)";
+    if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+      raf = requestAnimationFrame(loop);
+    } else {
+      raf = null;
+    }
+  }
+  document.addEventListener(
+    "pointermove",
+    function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      tx = e.clientX;
+      ty = e.clientY;
+      g.classList.add("on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    { passive: true },
+  );
+  document.addEventListener("pointerleave", function () {
+    g.classList.remove("on");
+  });
+})();
+
+/* Mini chat Assistencia (modelo Luzitana Ar) */
+(function () {
+  var chat = document.getElementById("lzchat-a");
+  if (!chat) return;
+  var opts = document.getElementById("lzchat-a-opts");
+  var form = document.getElementById("lzchat-a-form");
+  var selected = document.getElementById("lzchat-a-selected");
+  var outroWrap = document.getElementById("lzchat-a-outro-wrap");
+  var outroInput = document.getElementById("lzchat-a-outro");
+  var nameInput = document.getElementById("lzchat-a-name");
+  var problema = "";
+  function fechar() {
+    chat.hidden = true;
+  }
+  document.getElementById("lzchat-a-close").addEventListener("click", fechar);
+  document
+    .getElementById("lzchat-a-back")
+    .addEventListener("click", function () {
+      form.hidden = true;
+      opts.hidden = false;
+    });
+  opts.querySelectorAll(".lzchat-a-opt").forEach(function (b) {
+    b.addEventListener("click", function () {
+      problema = b.getAttribute("data-problem");
+      selected.textContent = problema === "outro" ? "Outro problema" : problema;
+      outroWrap.hidden = problema !== "outro";
+      opts.hidden = true;
+      form.hidden = false;
+      (problema === "outro" ? outroInput : nameInput).focus();
+    });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = nameInput.value.trim();
+    if (!nome) {
+      nameInput.focus();
+      return;
+    }
+    var texto = problema;
+    if (problema === "outro") {
+      texto =
+        outroInput.value.trim() || "Outro problema com meu eletrodoméstico.";
+      if (!/[.!?]$/.test(texto)) texto += ".";
+    }
+    var msg = "Olá! Meu nome é " + nome + ". " + texto + " Podem me ajudar?";
+    window.open(
+      "https://wa.me/" + _a + "?text=" + encodeURIComponent(msg),
+      "_blank",
+      "noopener",
+    );
+    fechar();
+  });
+  var flutuante = document.querySelector("a.l");
+  if (flutuante) {
+    flutuante.addEventListener(
+      "click",
+      function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        chat.hidden = !chat.hidden;
+      },
+      true,
+    );
+  }
+})();
+
+/* Pop-up orcamento Assistencia: listeners diretos (sem onclick inline).
+   Entre em contato / Agendar atendimento / Solicitar orcamento abrem o
+   pop-up; o envio abre o WhatsApp da Assistencia com tudo preenchido. */
+(function () {
+  var modal = document.getElementById("orcModal");
+  var form = document.getElementById("orcForm");
+  if (!modal || !form) return;
+  function abrir(e) {
+    if (e) e.preventDefault();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+  function fechar() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+  document.querySelectorAll("[data-abrir-orcamento]").forEach(function (b) {
+    b.addEventListener("click", abrir);
+  });
+  document.querySelectorAll("[data-fechar-orcamento]").forEach(function (b) {
+    b.addEventListener("click", fechar);
+  });
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) fechar();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fechar();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = new FormData(form);
+    var msg = [
+      "Olá, gostaria de solicitar um orçamento com a Luzitana Assistência.",
+      "Nome: " + (d.get("name") || "-"),
+      "Telefone: " + (d.get("phone") || "-"),
+      "E-mail: " + (d.get("email") || "-"),
+      "Serviço: " + (d.get("service") || "-"),
+      "Mensagem: " + (d.get("message") || "-"),
+    ].join("\n");
+    window.open(
+      "https://wa.me/" + _a + "?text=" + encodeURIComponent(msg),
+      "_blank",
+      "noopener",
+    );
+    fechar();
+    form.reset();
+  });
+})();
+
+/* Carrossel de depoimentos + contadores */
+(function () {
+  var reduz =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function contador(el, alvo, fmt, dur) {
+    if (!el) return;
+    if (reduz || !("IntersectionObserver" in window)) {
+      el.textContent = fmt(alvo);
+      return;
+    }
+    var feito = false;
+    var io = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting && !feito) {
+            feito = true;
+            io.disconnect();
+            var t0 = null;
+            function passo(t) {
+              if (!t0) t0 = t;
+              var p = Math.min((t - t0) / dur, 1);
+              var e = 1 - Math.pow(1 - p, 3);
+              el.textContent = fmt(alvo * e);
+              if (p < 1) requestAnimationFrame(passo);
+              else el.textContent = fmt(alvo);
+            }
+            requestAnimationFrame(passo);
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+  }
+  contador(
+    document.querySelector(".M"),
+    1000,
+    function (v) {
+      return "★ +" + Math.round(v) + " avaliações";
+    },
+    1800,
+  );
+  var box = document.querySelector(".L");
+  if (!box) return;
+  var slides = Array.prototype.slice
+    .call(box.querySelectorAll(".ar"))
+    .filter(function (c) {
+      return c.getAttribute("aria-hidden") !== "true";
+    });
+  if (slides.length < 2) return;
+  box.classList.add("lz-carousel");
+  slides.forEach(function (s) {
+    s.classList.add("lz-slide");
+  });
+  var prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "lz-car-btn lz-car-prev";
+  prev.setAttribute("aria-label", "Depoimento anterior");
+  prev.textContent = "‹";
+  var next = document.createElement("button");
+  next.type = "button";
+  next.className = "lz-car-btn lz-car-next";
+  next.setAttribute("aria-label", "Próximo depoimento");
+  next.textContent = "›";
+  var dots = document.createElement("div");
+  dots.className = "lz-car-dots";
+  var idx = 0,
+    timer = null;
+  slides.forEach(function (_, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "lz-car-dot";
+    d.setAttribute("aria-label", "Ir para depoimento " + (i + 1));
+    d.addEventListener("click", function () {
+      mostrar(i);
+      reiniciar();
+    });
+    dots.appendChild(d);
+  });
+  box.appendChild(prev);
+  box.appendChild(next);
+  box.appendChild(dots);
+  function mostrar(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function (s, j) {
+      var d = j - idx;
+      if (d > slides.length / 2) d -= slides.length;
+      if (d < -slides.length / 2) d += slides.length;
+      s.setAttribute("data-pos", String(d));
+      s.classList.toggle("active", j === idx);
+    });
+    Array.prototype.forEach.call(dots.children, function (d, j) {
+      d.classList.toggle("active", j === idx);
+    });
+  }
+  function reiniciar() {
+    if (timer) clearInterval(timer);
+    if (!reduz)
+      timer = setInterval(function () {
+        mostrar(idx + 1);
+      }, 4000);
+  }
+  prev.addEventListener("click", function () {
+    mostrar(idx - 1);
+    reiniciar();
+  });
+  next.addEventListener("click", function () {
+    mostrar(idx + 1);
+    reiniciar();
+  });
+  box.addEventListener("mouseenter", function () {
+    if (timer) clearInterval(timer);
+  });
+  box.addEventListener("mouseleave", reiniciar);
+  var tx = null;
+  box.addEventListener(
+    "touchstart",
+    function (e) {
+      tx = e.touches[0].clientX;
+    },
+    { passive: true },
+  );
+  box.addEventListener(
+    "touchend",
+    function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 40) {
+        mostrar(idx + (dx < 0 ? 1 : -1));
+        reiniciar();
+      }
+      tx = null;
+    },
+    { passive: true },
+  );
+  mostrar(0);
+  reiniciar();
+})();
+
+/* MENU MOBILE LIQUID MORPH (só mobile): ao rolar para baixo, o
+   cabeçalho some e surge a pílula dourada "Menu =" no topo direito;
+   tocar expande o painel azul-marinho com os links que já existem.
+   Fecha ao selecionar um item (handlers existentes), tocar fora,
+   rolar a página ou apertar Esc. Voltar ao topo restaura o
+   cabeçalho normal. Desktop não muda. */
+(function () {
+  var mq = window.matchMedia && window.matchMedia("(max-width:768px)");
+  var nav = document.querySelector(".ap");
+  var drawer = document.getElementById("navLinks");
+  var btn = document.querySelector(".ap .J");
+  if (!mq || !nav || !drawer || !btn) return;
+
+  btn.innerHTML =
+    '<span class="lz-menu-label">Menu</span>' +
+    '<span class="lz-menu-icon" aria-hidden="true">' +
+    "<span></span><span></span><span></span></span>";
+  var label = btn.querySelector(".lz-menu-label");
+
+  /* X dourado embaixo à direita do painel */
+  var closeWrap = document.createElement("li");
+  closeWrap.className = "lz-menu-close-wrap";
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "lz-menu-close";
+  closeBtn.setAttribute("aria-label", "Fechar menu");
+  closeBtn.textContent = "×";
+  closeWrap.appendChild(closeBtn);
+  drawer.appendChild(closeWrap);
+
+  Array.prototype.forEach.call(drawer.children, function (item, i) {
+    item.style.setProperty("--lz-i", i);
+  });
+
+  function aberto() {
+    return drawer.classList.contains("aE");
+  }
+  function fechar() {
+    if (!aberto()) return;
+    drawer.classList.remove("aE");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  closeBtn.addEventListener("click", fechar);
+  /* "Serviços" só expande o grupo (não navega nem fecha o menu);
+     captura para valer também na prévia, onde o clique em âncora
+     rolaria a página e fecharia o painel. */
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (!window.matchMedia("(max-width:980px)").matches) return;
+      var link =
+        e.target.closest && e.target.closest("#navLinks li.hd > a");
+      if (!link || !drawer.contains(link)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      link.parentElement.classList.toggle("open");
+    },
+    true,
+  );
+  document.addEventListener("click", function (e) {
+    if (!mq.matches || !aberto()) return;
+    if (drawer.contains(e.target) || btn.contains(e.target)) return;
+    fechar();
+  }, true); /* captura: fecha mesmo se outro handler parar a propagação */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fechar();
+  });
+
+  var ticking = false;
+  var scrollAoAbrir = null;
+  function atualizar() {
+    ticking = false;
+    var open = aberto();
+    if (open && scrollAoAbrir === null) scrollAoAbrir = window.scrollY;
+    if (!open) scrollAoAbrir = null;
+    if (
+      open &&
+      mq.matches &&
+      scrollAoAbrir !== null &&
+      Math.abs(window.scrollY - scrollAoAbrir) > 28
+    ) {
+      fechar();
+      open = false;
+      scrollAoAbrir = null;
+    }
+    var floating = mq.matches && window.scrollY > 120;
+    nav.classList.toggle("lz-min", floating && !open);
+    nav.classList.toggle("lz-float", floating && open);
+    nav.classList.toggle("lz-open", mq.matches && open);
+    if (label) label.textContent = open ? "Fechar" : "Menu";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    if (mq.matches) drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    else drawer.removeAttribute("aria-hidden");
+  }
+  function pedir() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(atualizar);
+    }
+  }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", function () {
+    if (!mq.matches) fechar();
+    pedir();
+  });
+  if (mq.addEventListener)
+    mq.addEventListener("change", function () {
+      if (!mq.matches) fechar();
+      pedir();
+    });
+  new MutationObserver(pedir).observe(drawer, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  atualizar();
+})();

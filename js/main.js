@@ -1,4 +1,633 @@
-const CONTATOS_LUZITANA={ar:{nome:"Luzitana Ar",telefoneFormatado:window.LUZITANA_CONFIG&&window.LUZITANA_CONFIG.ar.telefone||"(51) 3343-2099",whatsappNumero:window.LUZITANA_CONFIG&&window.LUZITANA_CONFIG.ar.whatsapp||"555133432099"},assistencia:{nome:"Luzitana Assistência",telefoneFormatado:window.LUZITANA_CONFIG&&window.LUZITANA_CONFIG.assistencia.telefone||"(51) 3343-1879",whatsappNumero:window.LUZITANA_CONFIG&&window.LUZITANA_CONFIG.assistencia.whatsapp||"555133431879"}};function gerarLinkWhatsApp(e,t){return`https://wa.me/${e}?text=${encodeURIComponent(t)}`}document.addEventListener("DOMContentLoaded",()=>{const e=document.getElementById("ano-atual");e&&(e.textContent=(new Date).getFullYear());const t=document.getElementById("btn-menu-mobile"),n=document.getElementById("mobile-drawer");t&&n&&(t.addEventListener("click",()=>{const e=n.classList.toggle("open");t.setAttribute("aria-expanded",e?"true":"false")}),n.querySelectorAll("a").forEach(e=>{e.addEventListener("click",()=>{n.classList.remove("open"),t.setAttribute("aria-expanded","false")})}));const a=document.getElementById("modal-contato"),o=document.querySelectorAll("[data-open-modal]"),i=document.getElementById("btn-fechar-modal"),r=document.getElementById("modal-card-ar"),d=document.getElementById("modal-card-assistencia");function l(){a&&(a.classList.remove("open"),document.body.style.overflow="")}o.forEach(e=>{e.addEventListener("click",()=>{const t=e.getAttribute("data-open-modal")||"ar";var o;n&&n.classList.remove("open"),o=t,a&&(r&&d&&(r.classList.toggle("highlighted","ar"===o),d.classList.toggle("highlighted","assistencia"===o)),a.classList.add("open"),document.body.style.overflow="hidden")})}),i&&i.addEventListener("click",l),a&&a.addEventListener("click",e=>{e.target===a&&l()}),document.addEventListener("keydown",e=>{"Escape"===e.key&&l()});const c=document.querySelectorAll("[data-help-problem]"),s=document.getElementById("help-modal"),u=document.getElementById("help-form"),m=document.getElementById("help-form-title"),p=document.getElementById("help-form-problem"),v=document.getElementById("help-form-fee"),f=document.getElementById("help-form-name"),h=document.getElementById("help-form-close");let E=null;if(s&&u&&c.length){function g(){s.hidden=!0,document.body.style.overflow="",c.forEach(e=>e.classList.remove("selected")),E=null}c.forEach(e=>{e.addEventListener("click",()=>{E={unidade:e.getAttribute("data-help-unit"),problema:e.getAttribute("data-help-problem"),tipo:"problema"},c.forEach(t=>t.classList.toggle("selected",t===e)),m&&(m.textContent="ar"===E.unidade?"Luzitana Ar — Ar-condicionado":"Luzitana Assistência — Eletrodomésticos"),p&&(p.textContent=E.problema),v&&(v.hidden="ar"!==E.unidade),s.hidden=!1,document.body.style.overflow="hidden",f&&f.focus({preventScroll:!0})})}),document.querySelectorAll('a[href*="wa.me/"]').forEach(e=>{e.addEventListener("click",e=>{e.preventDefault(),E={unidade:"ar",problema:"Solicitar um atendimento da Luzitana Ar.",tipo:"generico"},c.forEach(e=>e.classList.remove("selected")),m&&(m.textContent="Luzitana Ar — Ar-condicionado"),p&&(p.textContent=E.problema),v&&(v.hidden=!1),s.hidden=!1,document.body.style.overflow="hidden",f&&f.focus({preventScroll:!0})})}),h&&h.addEventListener("click",g),s.addEventListener("click",e=>{e.target===s&&g()}),document.addEventListener("keydown",e=>{"Escape"!==e.key||s.hidden||g()}),u.addEventListener("submit",e=>{if(e.preventDefault(),!E)return;const t=f?f.value.trim():"";if(!t)return void(f&&f.focus());const n=CONTATOS_LUZITANA[E.unidade];let a;"generico"===E.tipo?a=[`Olá! Meu nome é ${t}. Gostaria de solicitar um atendimento da Luzitana Ar. Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.`]:(a=[`Olá! Meu nome é ${t}.`,E.problema,"Podem me ajudar?"],"ar"===E.unidade&&a.push("Estou ciente de que a visita técnica possui uma taxa de R$ 50,00."));const o=gerarLinkWhatsApp(n.whatsappNumero,a.join("\n"));window.open(o,"_blank","noopener,noreferrer"),g()})}const L=document.getElementById("form-luzitana-ar");L&&L.addEventListener("submit",e=>{e.preventDefault();const t=["Olá, Luzitana Ar! Gostaria de solicitar atendimento:",`• Nome: ${document.getElementById("ar-nome").value.trim()}`,`• Telefone: ${document.getElementById("ar-telefone").value.trim()}`,`• Serviço: ${document.getElementById("ar-servico").value}`,`• Ambiente: ${document.getElementById("ar-ambiente").value}`,`• Detalhes: ${document.getElementById("ar-observacoes").value.trim()||"Não informado"}`].join("\n"),n=gerarLinkWhatsApp(CONTATOS_LUZITANA.ar.whatsappNumero,t);window.open(n,"_blank","noopener,noreferrer")});const A=document.getElementById("form-luzitana-assistencia");A&&A.addEventListener("submit",e=>{e.preventDefault();const t=["Olá, Luzitana Assistência! Gostaria de solicitar orçamento técnico:",`• Nome: ${document.getElementById("ass-nome").value.trim()}`,`• Telefone: ${document.getElementById("ass-telefone").value.trim()}`,`• Equipamento: ${document.getElementById("ass-equipamento").value}`,`• Marca/Modelo: ${document.getElementById("ass-marca").value.trim()||"Não informado"}`,`• Problema relatado: ${document.getElementById("ass-problema").value.trim()}`].join("\n"),n=gerarLinkWhatsApp(CONTATOS_LUZITANA.assistencia.whatsappNumero,t);window.open(n,"_blank","noopener,noreferrer")})}),function(){var e=document.querySelector(".header");if(e){var t=function(){e.classList.toggle("scrolled",window.scrollY>40)};window.addEventListener("scroll",t,{passive:!0}),t()}var n=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("is-visible"),n.unobserve(e.target))})},{threshold:.12});document.querySelectorAll(".reveal").forEach(function(e){n.observe(e)})}(),function(){if(window.matchMedia&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){var e=document.createElement("div");e.className="lz-glow",e.setAttribute("aria-hidden","true"),document.body.appendChild(e);var t=innerWidth/2,n=innerHeight/2,a=t,o=n,i=null;document.addEventListener("pointermove",function(a){a.pointerType&&"mouse"!==a.pointerType||(t=a.clientX,n=a.clientY,e.classList.add("on"),i||(i=requestAnimationFrame(r)))},{passive:!0}),document.addEventListener("pointerleave",function(){e.classList.remove("on")})}function r(){a+=.08*(t-a),o+=.08*(n-o),e.style.transform="translate("+a+"px,"+o+"px)",i=Math.abs(t-a)>.5||Math.abs(n-o)>.5?requestAnimationFrame(r):null}}(),function(){var e=document.getElementById("unit-form-modal");if(e){var t=document.getElementById("unit-form"),n=document.getElementById("unit-form-title"),a=document.getElementById("unit-form-fee"),o=document.getElementById("uf-service"),i="ar",r={ar:["Instalação de Ar-Condicionado","Manutenção Preventiva","Limpeza e Higienização","Compra de Produto","Outro"],assistencia:["Geladeira / refrigerador","Máquina de lavar","Lava e seca","Secadora","Purificador de água","Outro equipamento"]};document.getElementById("unit-form-close").addEventListener("click",l),e.addEventListener("click",function(t){t.target===e&&l()}),document.addEventListener("keydown",function(e){"Escape"===e.key&&l()}),t.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("uf-name").value.trim(),a=["ar"===i?"Olá! Gostaria de solicitar um atendimento da Luzitana Ar.":"Olá! Gostaria de solicitar um atendimento da Luzitana Assistência.","Nome: "+n,"Telefone: "+document.getElementById("uf-phone").value.trim(),"E-mail: "+(document.getElementById("uf-email").value.trim()||"-"),"Serviço: "+o.value,"Mensagem: "+(document.getElementById("uf-message").value.trim()||"-")];"ar"===i&&a.push("Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.");var r="ar"===i?CONTATOS_LUZITANA.ar.whatsappNumero:CONTATOS_LUZITANA.assistencia.whatsappNumero;window.open("https://wa.me/"+r+"?text="+encodeURIComponent(a.join("\n")),"_blank","noopener"),l(),t.reset()});var d=e.closest?e.closest(".lz-portal"):null;(d||document).addEventListener("click",function(t){var l=t.target.closest?t.target.closest('a[href*="wa.me/"]'):null;l&&(d&&!d.contains(l)||(t.preventDefault(),t.stopImmediatePropagation(),function(t){i=t;var d=document.getElementById("modal-contato");d&&d.classList.remove("open"),document.body.style.overflow="hidden",n.textContent="ar"===t?"Solicitar atendimento — Luzitana Ar":"Solicitar atendimento — Luzitana Assistência",a.hidden="ar"!==t,o.innerHTML='<option value="">Selecione...</option>'+r[t].map(function(e){return"<option>"+e+"</option>"}).join(""),e.hidden=!1,document.getElementById("uf-name").focus()}(-1!==l.href.indexOf(CONTATOS_LUZITANA.assistencia.whatsappNumero)?"assistencia":"ar")))},!0)}function l(){e.hidden=!0,document.body.style.overflow=""}}(),function(){var e=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;!function(t,n,a,o){if(t)if(!e&&"IntersectionObserver"in window){var i=!1,r=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&d()})},{threshold:.35});r.observe(t),window.addEventListener("scroll",l,{passive:!0}),l()}else t.textContent=a(n);function d(){if(!i){i=!0,r.disconnect(),window.removeEventListener("scroll",l);var e=null;requestAnimationFrame(function i(r){e||(e=r);var d=Math.min((r-e)/o,1),l=1-Math.pow(1-d,5);t.textContent=a(n*l),d<1?requestAnimationFrame(i):t.textContent=a(n)})}}function l(){var e=t.getBoundingClientRect();e.width>0&&e.top<.9*window.innerHeight&&d()}}(document.getElementById("lz-rating-num"),5,function(e){return e.toFixed(1).replace(".",",")},2600);var t=document.querySelector(".reviews-grid-sem-carrossel");if(t){var n=Array.prototype.slice.call(t.querySelectorAll(".review-card")).filter(function(e){return"true"!==e.getAttribute("aria-hidden")});if(!(n.length<2)){t.classList.add("lz-carousel"),n.forEach(function(e){e.classList.add("lz-slide")});var a=document.createElement("button");a.type="button",a.className="lz-car-btn lz-car-prev",a.setAttribute("aria-label","Depoimento anterior"),a.textContent="‹";var o=document.createElement("button");o.type="button",o.className="lz-car-btn lz-car-next",o.setAttribute("aria-label","Próximo depoimento"),o.textContent="›";var i=document.createElement("div");i.className="lz-car-dots";var r=0,d=null;n.forEach(function(e,t){var n=document.createElement("button");n.type="button",n.className="lz-car-dot",n.setAttribute("aria-label","Ir para depoimento "+(t+1)),n.addEventListener("click",function(){c(t),s()}),i.appendChild(n)}),t.appendChild(a),t.appendChild(o),t.appendChild(i),a.addEventListener("click",function(){c(r-1),s()}),o.addEventListener("click",function(){c(r+1),s()}),t.addEventListener("mouseenter",function(){d&&clearInterval(d)}),t.addEventListener("mouseleave",s);var l=null;t.addEventListener("touchstart",function(e){l=e.touches[0].clientX},{passive:!0}),t.addEventListener("touchend",function(e){if(null!==l){var t=e.changedTouches[0].clientX-l;Math.abs(t)>40&&(c(r+(t<0?1:-1)),s()),l=null}},{passive:!0}),c(0),s()}}function c(e){r=(e+n.length)%n.length,n.forEach(function(e,t){e.classList.toggle("active",t===r)}),Array.prototype.forEach.call(i.children,function(e,t){e.classList.toggle("active",t===r)})}function s(){d&&clearInterval(d),e||(d=setInterval(function(){c(r+1)},5500))}}();
+/* ==========================================================================
+   LUZITANA — SCRIPT PRINCIPAL (JAVASCRIPT PURO / VANILLA JS)
+   ==========================================================================
+   O que este arquivo controla:
+   1. Dados centralizados de contato (telefones e WhatsApp) para fácil edição.
+   2. Abertura e fechamento do menu mobile responsivo.
+   3. Abertura e fechamento da janela modal "Fale conosco".
+   4. Envio dos formulários da Luzitana Ar e Luzitana Assistência direto para
+      o WhatsApp correto com a mensagem formatada.
+   ========================================================================== */
+
+// ============================================================================
+// 1. CONFIGURAÇÃO CENTRAL DE CONTATOS (EDITE AQUI SE PRECISAR MUDAR NÚMEROS)
+// ============================================================================
+const CONTATOS_LUZITANA = {
+  ar: {
+    nome: "Luzitana Ar",
+    telefoneFormatado: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.ar.telefone) || "(51) 3343-2099",
+    whatsappNumero: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.ar.whatsapp) || "555133432099", // Formato internacional: 55 + DDD + Número
+  },
+  assistencia: {
+    nome: "Luzitana Assistência",
+    telefoneFormatado: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.assistencia.telefone) || "(51) 3343-1879",
+    whatsappNumero: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.assistencia.whatsapp) || "555133431879", // Formato internacional: 55 + DDD + Número
+  },
+};
+
+// Função auxiliar que monta o link oficial do WhatsApp
+function gerarLinkWhatsApp(numeroWhatsApp, mensagem) {
+  return `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+}
+
+// ============================================================================
+// 2. INICIALIZAÇÃO QUANDO A PÁGINA CARREGA
+// ============================================================================
+document.addEventListener("DOMContentLoaded", () => {
+  // Atualiza automaticamente o ano no rodapé
+  const anoAtualEl = document.getElementById("ano-atual");
+  if (anoAtualEl) {
+    anoAtualEl.textContent = new Date().getFullYear();
+  }
+
+  // --------------------------------------------------------------------------
+  // Controle do Menu Mobile
+  // --------------------------------------------------------------------------
+  const btnMenuMobile = document.getElementById("btn-menu-mobile");
+  const drawerMobile = document.getElementById("mobile-drawer");
+
+  if (btnMenuMobile && drawerMobile) {
+    btnMenuMobile.addEventListener("click", () => {
+      const estaAberto = drawerMobile.classList.toggle("open");
+      btnMenuMobile.setAttribute(
+        "aria-expanded",
+        estaAberto ? "true" : "false",
+      );
+    });
+
+    // Fecha o menu mobile ao clicar em qualquer link interno
+    drawerMobile.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawerMobile.classList.remove("open");
+        btnMenuMobile.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Controle do Modal "Fale Conosco"
+  // --------------------------------------------------------------------------
+  const modalContato = document.getElementById("modal-contato");
+  const botoesAbrirModal = document.querySelectorAll("[data-open-modal]");
+  const btnFecharModal = document.getElementById("btn-fechar-modal");
+  const cardModalAr = document.getElementById("modal-card-ar");
+  const cardModalAssistencia = document.getElementById(
+    "modal-card-assistencia",
+  );
+
+  function abrirModal(unidadeDestaque) {
+    if (!modalContato) return;
+
+    // Destaca visualmente a unidade correspondente à página atual
+    if (cardModalAr && cardModalAssistencia) {
+      cardModalAr.classList.toggle("highlighted", unidadeDestaque === "ar");
+      cardModalAssistencia.classList.toggle(
+        "highlighted",
+        unidadeDestaque === "assistencia",
+      );
+    }
+
+    modalContato.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function fecharModal() {
+    if (!modalContato) return;
+    modalContato.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  botoesAbrirModal.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const unidade = btn.getAttribute("data-open-modal") || "ar";
+      if (drawerMobile) drawerMobile.classList.remove("open");
+      abrirModal(unidade);
+    });
+  });
+
+  if (btnFecharModal) {
+    btnFecharModal.addEventListener("click", fecharModal);
+  }
+
+  if (modalContato) {
+    modalContato.addEventListener("click", (event) => {
+      if (event.target === modalContato) {
+        fecharModal();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      fecharModal();
+    }
+  });
+
+  // --------------------------------------------------------------------------
+  // Ajuda rápida por problema (portal): selecionar abre o pequeno formulário
+  // com o nome; ao continuar, abre o WhatsApp da unidade com nome + problema.
+  // A taxa de visita de R$ 50 é mencionada apenas para ar-condicionado.
+  // --------------------------------------------------------------------------
+  const botoesProblema = document.querySelectorAll("[data-help-problem]");
+  const modalAjuda = document.getElementById("help-modal");
+  const formAjuda = document.getElementById("help-form");
+  const tituloAjuda = document.getElementById("help-form-title");
+  const problemaAjuda = document.getElementById("help-form-problem");
+  const taxaAjuda = document.getElementById("help-form-fee");
+  const nomeAjuda = document.getElementById("help-form-name");
+  const fecharAjuda = document.getElementById("help-form-close");
+  let selecaoAjuda = null;
+
+  if (modalAjuda && formAjuda && botoesProblema.length) {
+    function fecharPopupAjuda() {
+      modalAjuda.hidden = true;
+      document.body.style.overflow = "";
+      botoesProblema.forEach((btn) => btn.classList.remove("selected"));
+      selecaoAjuda = null;
+    }
+
+    botoesProblema.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selecaoAjuda = {
+          unidade: btn.getAttribute("data-help-unit"),
+          problema: btn.getAttribute("data-help-problem"),
+          tipo: "problema",
+        };
+
+        botoesProblema.forEach((outro) =>
+          outro.classList.toggle("selected", outro === btn),
+        );
+
+        if (tituloAjuda) {
+          tituloAjuda.textContent =
+            selecaoAjuda.unidade === "ar"
+              ? "Luzitana Ar — Ar-condicionado"
+              : "Luzitana Assistência — Eletrodomésticos";
+        }
+        if (problemaAjuda) problemaAjuda.textContent = selecaoAjuda.problema;
+        if (taxaAjuda) taxaAjuda.hidden = selecaoAjuda.unidade !== "ar";
+
+        modalAjuda.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (nomeAjuda) nomeAjuda.focus({ preventScroll: true });
+      });
+    });
+
+    // Todos os botões/links de WhatsApp da Luzitana Ar no portal abrem o
+    // mesmo pop-up (nome + aviso da taxa) antes de ir para o WhatsApp.
+    document
+      .querySelectorAll('a[href*="wa.me/"]')
+      .forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          selecaoAjuda = {
+            unidade: "ar",
+            problema: "Solicitar um atendimento da Luzitana Ar.",
+            tipo: "generico",
+          };
+          botoesProblema.forEach((btn) => btn.classList.remove("selected"));
+          if (tituloAjuda)
+            tituloAjuda.textContent = "Luzitana Ar — Ar-condicionado";
+          if (problemaAjuda) problemaAjuda.textContent = selecaoAjuda.problema;
+          if (taxaAjuda) taxaAjuda.hidden = false;
+          modalAjuda.hidden = false;
+          document.body.style.overflow = "hidden";
+          if (nomeAjuda) nomeAjuda.focus({ preventScroll: true });
+        });
+      });
+
+    if (fecharAjuda) {
+      fecharAjuda.addEventListener("click", fecharPopupAjuda);
+    }
+
+    modalAjuda.addEventListener("click", (event) => {
+      if (event.target === modalAjuda) fecharPopupAjuda();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modalAjuda.hidden) fecharPopupAjuda();
+    });
+
+    formAjuda.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!selecaoAjuda) return;
+
+      const nome = nomeAjuda ? nomeAjuda.value.trim() : "";
+      if (!nome) {
+        if (nomeAjuda) nomeAjuda.focus();
+        return;
+      }
+
+      const contato = CONTATOS_LUZITANA[selecaoAjuda.unidade];
+      let linhas;
+      if (selecaoAjuda.tipo === "generico") {
+        linhas = [
+          `Olá! Meu nome é ${nome}. Gostaria de solicitar um atendimento da Luzitana Ar. ` +
+            "Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.",
+        ];
+      } else {
+        linhas = [
+          `Olá! Meu nome é ${nome}.`,
+          selecaoAjuda.problema,
+          "Podem me ajudar?",
+        ];
+        if (selecaoAjuda.unidade === "ar") {
+          linhas.push(
+            "Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.",
+          );
+        }
+      }
+
+      const url = gerarLinkWhatsApp(contato.whatsappNumero, linhas.join("\n"));
+      window.open(url, "_blank", "noopener,noreferrer");
+      fecharPopupAjuda();
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Formulário da Página LUZITANA AR (Envia para WhatsApp (51) 3343-2099)
+  // --------------------------------------------------------------------------
+  const formAr = document.getElementById("form-luzitana-ar");
+  if (formAr) {
+    formAr.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nome = document.getElementById("ar-nome").value.trim();
+      const telefone = document.getElementById("ar-telefone").value.trim();
+      const servico = document.getElementById("ar-servico").value;
+      const ambiente = document.getElementById("ar-ambiente").value;
+      const observacoes = document
+        .getElementById("ar-observacoes")
+        .value.trim();
+
+      const mensagem = [
+        "Olá, Luzitana Ar! Gostaria de solicitar atendimento:",
+        `• Nome: ${nome}`,
+        `• Telefone: ${telefone}`,
+        `• Serviço: ${servico}`,
+        `• Ambiente: ${ambiente}`,
+        `• Detalhes: ${observacoes || "Não informado"}`,
+      ].join("\n");
+
+      const url = gerarLinkWhatsApp(
+        CONTATOS_LUZITANA.ar.whatsappNumero,
+        mensagem,
+      );
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // Formulário da Página LUZITANA ASSISTÊNCIA (Envia para WhatsApp (51) 3343-1879)
+  // --------------------------------------------------------------------------
+  const formAssistencia = document.getElementById("form-luzitana-assistencia");
+  if (formAssistencia) {
+    formAssistencia.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const nome = document.getElementById("ass-nome").value.trim();
+      const telefone = document.getElementById("ass-telefone").value.trim();
+      const equipamento = document.getElementById("ass-equipamento").value;
+      const marca = document.getElementById("ass-marca").value.trim();
+      const problema = document.getElementById("ass-problema").value.trim();
+
+      const mensagem = [
+        "Olá, Luzitana Assistência! Gostaria de solicitar orçamento técnico:",
+        `• Nome: ${nome}`,
+        `• Telefone: ${telefone}`,
+        `• Equipamento: ${equipamento}`,
+        `• Marca/Modelo: ${marca || "Não informado"}`,
+        `• Problema relatado: ${problema}`,
+      ].join("\n");
+
+      const url = gerarLinkWhatsApp(
+        CONTATOS_LUZITANA.assistencia.whatsappNumero,
+        mensagem,
+      );
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  }
+});
+
+// ============================================================================
+// 5. Sombra no cabeçalho ao rolar + revelação das avaliações (efeito do Ar)
+// ============================================================================
+(function () {
+  var headerEl = document.querySelector(".header");
+  if (headerEl) {
+    var onScroll = function () {
+      headerEl.classList.toggle("scrolled", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  var revealObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    revealObserver.observe(el);
+  });
+})();
+
+/* Interactive Mouse-Following Glow */
+(function () {
+  if (
+    !window.matchMedia ||
+    !window.matchMedia("(hover:hover) and (pointer:fine)").matches
+  )
+    return;
+  var g = document.createElement("div");
+  g.className = "lz-glow";
+  g.setAttribute("aria-hidden", "true");
+  document.body.appendChild(g);
+  var tx = innerWidth / 2,
+    ty = innerHeight / 2,
+    x = tx,
+    y = ty,
+    raf = null;
+  function loop() {
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    g.style.transform = "translate(" + x + "px," + y + "px)";
+    if (Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5) {
+      raf = requestAnimationFrame(loop);
+    } else {
+      raf = null;
+    }
+  }
+  document.addEventListener(
+    "pointermove",
+    function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      tx = e.clientX;
+      ty = e.clientY;
+      g.classList.add("on");
+      if (!raf) raf = requestAnimationFrame(loop);
+    },
+    { passive: true },
+  );
+  document.addEventListener("pointerleave", function () {
+    g.classList.remove("on");
+  });
+})();
+
+/* Botoes de WhatsApp do portal: pop-up de preenchimento por unidade */
+(function () {
+  var modal = document.getElementById("unit-form-modal");
+  if (!modal) return;
+  var form = document.getElementById("unit-form");
+  var title = document.getElementById("unit-form-title");
+  var fee = document.getElementById("unit-form-fee");
+  var service = document.getElementById("uf-service");
+  var unidade = "ar";
+  var SERVICOS = {
+    ar: [
+      "Instalação de Ar-Condicionado",
+      "Manutenção Preventiva",
+      "Limpeza e Higienização",
+      "Compra de Produto",
+      "Outro",
+    ],
+    assistencia: [
+      "Geladeira / refrigerador",
+      "Máquina de lavar",
+      "Lava e seca",
+      "Secadora",
+      "Purificador de água",
+      "Outro equipamento",
+    ],
+  };
+  function abrir(u) {
+    unidade = u;
+    var faleConosco = document.getElementById("modal-contato");
+    if (faleConosco) faleConosco.classList.remove("open");
+    document.body.style.overflow = "hidden";
+    title.textContent =
+      u === "ar"
+        ? "Solicitar atendimento — Luzitana Ar"
+        : "Solicitar atendimento — Luzitana Assistência";
+    fee.hidden = u !== "ar";
+    service.innerHTML =
+      '<option value="">Selecione...</option>' +
+      SERVICOS[u]
+        .map(function (s) {
+          return "<option>" + s + "</option>";
+        })
+        .join("");
+    modal.hidden = false;
+    document.getElementById("uf-name").focus();
+  }
+  function fechar() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+  document.getElementById("unit-form-close").addEventListener("click", fechar);
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) fechar();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fechar();
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nome = document.getElementById("uf-name").value.trim();
+    var linhas = [
+      unidade === "ar"
+        ? "Olá! Gostaria de solicitar um atendimento da Luzitana Ar."
+        : "Olá! Gostaria de solicitar um atendimento da Luzitana Assistência.",
+      "Nome: " + nome,
+      "Telefone: " + document.getElementById("uf-phone").value.trim(),
+      "E-mail: " + (document.getElementById("uf-email").value.trim() || "-"),
+      "Serviço: " + service.value,
+      "Mensagem: " +
+        (document.getElementById("uf-message").value.trim() || "-"),
+    ];
+    if (unidade === "ar")
+      linhas.push(
+        "Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.",
+      );
+    var numero = unidade === "ar" ? CONTATOS_LUZITANA.ar.whatsappNumero : CONTATOS_LUZITANA.assistencia.whatsappNumero;
+    window.open(
+      "https://wa.me/" +
+        numero +
+        "?text=" +
+        encodeURIComponent(linhas.join("\n")),
+      "_blank",
+      "noopener",
+    );
+    fechar();
+    form.reset();
+  });
+  /* So os links de WhatsApp do portal: na previa, os sites dividem a
+     mesma pagina, entao o escopo e a secao do portal quando ela existe */
+  var raizPortal = modal.closest ? modal.closest(".lz-portal") : null;
+  (raizPortal || document).addEventListener(
+    "click",
+    function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+      if (!a) return;
+      if (raizPortal && !raizPortal.contains(a)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      abrir(a.href.indexOf(CONTATOS_LUZITANA.assistencia.whatsappNumero) !== -1 ? "assistencia" : "ar");
+    },
+    true,
+  );
+})();
+
+/* Carrossel de depoimentos + contadores */
+(function () {
+  var reduz =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function contador(el, alvo, fmt, dur) {
+    if (!el) return;
+    if (reduz || !("IntersectionObserver" in window)) {
+      el.textContent = fmt(alvo);
+      return;
+    }
+    var feito = false;
+    function iniciar() {
+      if (feito) return;
+      feito = true;
+      io.disconnect();
+      window.removeEventListener("scroll", checar);
+      var t0 = null;
+      function passo(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1);
+        var e = 1 - Math.pow(1 - p, 5);
+        el.textContent = fmt(alvo * e);
+        if (p < 1) requestAnimationFrame(passo);
+        else el.textContent = fmt(alvo);
+      }
+      requestAnimationFrame(passo);
+    }
+    function checar() {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.top < window.innerHeight * 0.9) iniciar();
+    }
+    var io = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) iniciar();
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    window.addEventListener("scroll", checar, { passive: true });
+    checar();
+  }
+  contador(
+    document.getElementById("lz-rating-num"),
+    5,
+    function (v) {
+      return v.toFixed(1).replace(".", ",");
+    },
+    2600,
+  );
+  var box = document.querySelector(".reviews-grid-sem-carrossel");
+  if (!box) return;
+  var slides = Array.prototype.slice
+    .call(box.querySelectorAll(".review-card"))
+    .filter(function (c) {
+      return c.getAttribute("aria-hidden") !== "true";
+    });
+  if (slides.length < 2) return;
+  box.classList.add("lz-carousel");
+  slides.forEach(function (s) {
+    s.classList.add("lz-slide");
+  });
+  var prev = document.createElement("button");
+  prev.type = "button";
+  prev.className = "lz-car-btn lz-car-prev";
+  prev.setAttribute("aria-label", "Depoimento anterior");
+  prev.textContent = "‹";
+  var next = document.createElement("button");
+  next.type = "button";
+  next.className = "lz-car-btn lz-car-next";
+  next.setAttribute("aria-label", "Próximo depoimento");
+  next.textContent = "›";
+  var dots = document.createElement("div");
+  dots.className = "lz-car-dots";
+  var idx = 0,
+    timer = null;
+  slides.forEach(function (_, i) {
+    var d = document.createElement("button");
+    d.type = "button";
+    d.className = "lz-car-dot";
+    d.setAttribute("aria-label", "Ir para depoimento " + (i + 1));
+    d.addEventListener("click", function () {
+      mostrar(i);
+      reiniciar();
+    });
+    dots.appendChild(d);
+  });
+  box.appendChild(prev);
+  box.appendChild(next);
+  box.appendChild(dots);
+  function mostrar(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function (s, j) {
+      s.classList.toggle("active", j === idx);
+    });
+    Array.prototype.forEach.call(dots.children, function (d, j) {
+      d.classList.toggle("active", j === idx);
+    });
+  }
+  function reiniciar() {
+    if (timer) clearInterval(timer);
+    if (!reduz)
+      timer = setInterval(function () {
+        mostrar(idx + 1);
+      }, 5500);
+  }
+  prev.addEventListener("click", function () {
+    mostrar(idx - 1);
+    reiniciar();
+  });
+  next.addEventListener("click", function () {
+    mostrar(idx + 1);
+    reiniciar();
+  });
+  box.addEventListener("mouseenter", function () {
+    if (timer) clearInterval(timer);
+  });
+  box.addEventListener("mouseleave", reiniciar);
+  var tx = null;
+  box.addEventListener(
+    "touchstart",
+    function (e) {
+      tx = e.touches[0].clientX;
+    },
+    { passive: true },
+  );
+  box.addEventListener(
+    "touchend",
+    function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 40) {
+        mostrar(idx + (dx < 0 ? 1 : -1));
+        reiniciar();
+      }
+      tx = null;
+    },
+    { passive: true },
+  );
+  mostrar(0);
+  reiniciar();
+})();
 
 /* MOBILE-ONLY PATCH - CENTRAL INTERACTIONS */
 (function(){
@@ -13,41 +642,272 @@ const CONTATOS_LUZITANA={ar:{nome:"Luzitana Ar",telefoneFormatado:window.LUZITAN
   back.querySelector('button').addEventListener('click',close);back.addEventListener('click',e=>{if(e.target===back)close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   document.querySelectorAll('.review-card').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>show(card.querySelector('.review-top strong')?.textContent||'Avaliação',card.querySelector('p')?.textContent||'');card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
   document.querySelectorAll('.pillar-item').forEach(card=>{card.setAttribute('role','button');card.setAttribute('tabindex','0');const open=()=>show(card.querySelector('h3')?.textContent||'Diferencial',card.querySelector('p')?.textContent||'');card.addEventListener('click',open);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
-  if(!document.querySelector('.mobile-contact-fab')){const fab=document.createElement('button');fab.type='button';fab.className='mobile-contact-fab';fab.setAttribute('aria-label','Fale conosco');fab.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.03 3.2A12.74 12.74 0 0 0 5.08 22.42L3.5 28.8l6.55-1.53A12.7 12.7 0 1 0 16.03 3.2Zm0 2.34a10.36 10.36 0 0 1 8.8 15.84 10.37 10.37 0 0 1-13.82 3.48l-.46-.27-3.62.85.87-3.5-.3-.49A10.39 10.39 0 0 1 16.03 5.54Zm-4.2 5.35c-.2 0-.52.08-.8.38-.28.31-1.05 1.03-1.05 2.5 0 1.48 1.08 2.92 1.23 3.12.15.2 2.08 3.34 5.17 4.55 2.57 1.01 3.09.8 3.65.76.56-.04 1.8-.74 2.05-1.45.25-.72.25-1.33.18-1.45-.08-.13-.28-.2-.59-.36-.3-.15-1.8-.89-2.08-.99-.28-.1-.48-.1-.69.15-.2.31-.79.99-.97 1.2-.2.2-.36.23-.66.08-.31-.16-1.29-.48-2.45-1.51-.91-.81-1.52-1.81-1.7-2.12-.18-.3-.02-.47.14-.62.14-.18.31-.36.46-.54.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.54-.08-.15-.69-1.66-.94-2.27-.25-.6-.5-.52-.69-.53h-.59Z"/></svg>;fab.addEventListener('click',()=>{const modal=document.getElementById('modal-contato');if(modal){modal.classList.add('open');document.body.style.overflow='hidden';}});document.body.appendChild(fab);}
+  if(!document.querySelector('.mobile-contact-fab')){const fab=document.createElement('button');fab.type='button';fab.className='mobile-contact-fab';fab.setAttribute('aria-label','Fale conosco');fab.innerHTML='<svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.03 3.2A12.74 12.74 0 0 0 5.08 22.42L3.5 28.8l6.55-1.53A12.7 12.7 0 1 0 16.03 3.2Zm0 2.34a10.36 10.36 0 0 1 8.8 15.84 10.37 10.37 0 0 1-13.82 3.48l-.46-.27-3.62.85.87-3.5-.3-.49A10.39 10.39 0 0 1 16.03 5.54Zm-4.2 5.35c-.2 0-.52.08-.8.38-.28.31-1.05 1.03-1.05 2.5 0 1.48 1.08 2.92 1.23 3.12.15.2 2.08 3.34 5.17 4.55 2.57 1.01 3.09.8 3.65.76.56-.04 1.8-.74 2.05-1.45.25-.72.25-1.33.18-1.45-.08-.13-.28-.2-.59-.36-.3-.15-1.8-.89-2.08-.99-.28-.1-.48-.1-.69.15-.2.31-.79.99-.97 1.2-.2.2-.36.23-.66.08-.31-.16-1.29-.48-2.45-1.51-.91-.81-1.52-1.81-1.7-2.12-.18-.3-.02-.47.14-.62.14-.18.31-.36.46-.54.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.54-.08-.15-.69-1.66-.94-2.27-.25-.6-.5-.52-.69-.53h-.59Z"/></svg>';fab.addEventListener('click',()=>{const modal=document.getElementById('modal-contato');if(modal){modal.classList.add('open');document.body.style.overflow='hidden';}});document.body.appendChild(fab);}
  });
 })();
 
-/* MOBILE ONLY: avaliações em duas faixas horizontais com movimento contínuo. */
+/* CENTRAL REVIEWS: two independent, continuously moving rows (3 reviews each). */
 (function(){
- const media=window.matchMedia('(max-width:768px)');
  function init(){
-  if(!media.matches)return;
   const grid=document.querySelector('#avaliacoes .reviews-grid');
-  if(!grid||grid.dataset.mobileMarquee==='true')return;
-  const cards=Array.from(grid.querySelectorAll(':scope > .review-card'));
-  if(cards.length!==6)return;
-  grid.dataset.mobileMarquee='true';
+  if(!grid||grid.dataset.autoSlider==='true')return;
+  const cards=Array.from(grid.querySelectorAll('.review-card'));
+  if(cards.length<6)return;
+  grid.dataset.autoSlider='true';
   grid.classList.add('reviews-auto-slider');
   grid.innerHTML='';
-  [cards.slice(0,3),cards.slice(3,6)].forEach((group,index)=>{
-   const row=document.createElement('div');
-   row.className='reviews-marquee-row';
-   row.setAttribute('aria-label',index===0?'Avaliações da Luzitana Ar':'Avaliações da Luzitana Assistência');
-   const track=document.createElement('div');
-   track.className='reviews-marquee-track'+(index===1?' reverse':'');
+  [cards.slice(0,3),cards.slice(3,6)].forEach((group,rowIndex)=>{
+   const row=document.createElement('div');row.className='reviews-marquee-row';
+   const track=document.createElement('div');track.className='reviews-marquee-track'+(rowIndex===1?' reverse':'');
    group.forEach(card=>track.appendChild(card));
    group.forEach(card=>{
-    const clone=card.cloneNode(true);
-    clone.classList.remove('reveal','is-visible');
-    clone.setAttribute('aria-hidden','true');
-    clone.setAttribute('tabindex','-1');
-    clone.querySelectorAll('[tabindex]').forEach(el=>el.setAttribute('tabindex','-1'));
+    const clone=card.cloneNode(true);clone.classList.remove('reveal','is-visible');clone.setAttribute('aria-hidden','true');clone.setAttribute('tabindex','0');
     clone.addEventListener('click',()=>card.click());
+    clone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});
     track.appendChild(clone);
    });
-   row.appendChild(track);
-   grid.appendChild(row);
+   row.appendChild(track);grid.appendChild(row);
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+/* FEEDBACK MOBILE — stagger nas duas fileiras do portal (só mobile):
+   cada fileira avança sozinha a cada 4s (a de baixo em sentido contrário,
+   como no marquee) e o próximo card vem para a frente; swipe também avança. */
+(function () {
+  var mq = window.matchMedia && window.matchMedia("(max-width:768px)");
+  if (!mq) return;
+  var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rows = [];
+  function mostrar(r) {
+    r.cards.forEach(function (c, j) {
+      var rel =
+        (((j - r.idx) % r.cards.length) + r.cards.length) % r.cards.length;
+      var pos = rel === 0 ? 0 : rel === 1 ? 1 : -1;
+      c.dataset.pos = pos;
+      c.tabIndex = pos === 0 ? 0 : -1;
+    });
+  }
+  function avancar(r, dir) {
+    r.idx = (r.idx + dir + r.cards.length) % r.cards.length;
+    mostrar(r);
+  }
+  function visivel(r) {
+    var b = r.el.getBoundingClientRect();
+    return b.bottom > 0 && b.top < window.innerHeight;
+  }
+  function parar(r) {
+    if (r.timer) clearInterval(r.timer);
+    if (r.delayTimer) clearTimeout(r.delayTimer);
+    r.timer = r.delayTimer = null;
+  }
+  function agendar(r) {
+    parar(r);
+    if (reduz) return;
+    r.timer = setInterval(function () {
+      if (!document.hidden && visivel(r)) avancar(r, r.dir);
+    }, 4000);
+  }
+  function setup() {
+    teardown();
+    document
+      .querySelectorAll("#avaliacoes .reviews-marquee-row")
+      .forEach(function (row, i) {
+        var cards = Array.prototype.filter.call(
+          row.querySelectorAll(".review-card"),
+          function (c) {
+            return c.getAttribute("aria-hidden") !== "true";
+          },
+        );
+        if (cards.length < 2) return;
+        var r = {
+          el: row,
+          cards: cards,
+          idx: i % cards.length,
+          dir: i === 1 ? -1 : 1,
+          timer: null,
+          delayTimer: null,
+          suppressUntil: 0,
+          tx: null,
+        };
+        row._lzStagger = r;
+        rows.push(r);
+        mostrar(r);
+        if (i === 1 && !reduz) {
+          r.delayTimer = setTimeout(function () {
+            agendar(r);
+          }, 2000);
+        } else {
+          agendar(r);
+        }
+        if (!row.dataset.staggerBound) {
+          row.dataset.staggerBound = "true";
+          row.addEventListener(
+            "touchstart",
+            function (e) {
+              if (row._lzStagger) row._lzStagger.tx = e.touches[0].clientX;
+            },
+            { passive: true },
+          );
+          row.addEventListener(
+            "touchend",
+            function (e) {
+              var s = row._lzStagger;
+              if (!s || s.tx === null) return;
+              var dx = e.changedTouches[0].clientX - s.tx;
+              s.tx = null;
+              if (Math.abs(dx) > 40) {
+                s.suppressUntil = Date.now() + 400;
+                avancar(s, dx < 0 ? 1 : -1);
+                agendar(s);
+              }
+            },
+            { passive: true },
+          );
+          row.addEventListener(
+            "click",
+            function (e) {
+              var s = row._lzStagger;
+              if (s && Date.now() < s.suppressUntil) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
+            },
+            true,
+          );
+        }
+      });
+  }
+  function teardown() {
+    rows.forEach(function (r) {
+      parar(r);
+      r.cards.forEach(function (c) {
+        delete c.dataset.pos;
+        c.tabIndex = 0;
+      });
+      r.el._lzStagger = null;
+    });
+    rows = [];
+  }
+  function init() {
+    if (mq.matches) setup();
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+  if (mq.addEventListener)
+    mq.addEventListener("change", function (e) {
+      if (e.matches) setup();
+      else teardown();
+    });
+})();
+
+/* MENU MOBILE LIQUID MORPH (só mobile): ao rolar para baixo, o
+   cabeçalho some e surge a pílula dourada "Menu =" no topo direito;
+   tocar expande o painel azul-marinho com os links que já existem.
+   Fecha ao selecionar um item (handlers existentes), tocar fora,
+   rolar a página ou apertar Esc. Voltar ao topo restaura o
+   cabeçalho normal. Desktop não muda. */
+(function () {
+  var mq = window.matchMedia && window.matchMedia("(max-width:768px)");
+  var header = document.querySelector(".header");
+  var drawer = document.getElementById("mobile-drawer");
+  var btn = document.getElementById("btn-menu-mobile");
+  if (!mq || !header || !drawer || !btn) return;
+
+  /* Botão vira rótulo "Menu" + ícone de 3 linhas (vira "=" na
+     pílula e "X" quando aberto, só via CSS mobile). */
+  btn.innerHTML =
+    '<span class="lz-menu-label">Menu</span>' +
+    '<span class="lz-menu-icon" aria-hidden="true">' +
+    "<span></span><span></span><span></span></span>";
+  var label = btn.querySelector(".lz-menu-label");
+
+  /* X dourado embaixo à direita do painel */
+  var list = drawer.querySelector(".mobile-drawer-list") || drawer;
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "lz-menu-close";
+  closeBtn.setAttribute("aria-label", "Fechar menu");
+  closeBtn.textContent = "×";
+  list.appendChild(closeBtn);
+
+  /* Cascata dos itens do painel */
+  Array.prototype.forEach.call(list.children, function (item, i) {
+    item.style.setProperty("--lz-i", i);
+  });
+
+  function aberto() {
+    return drawer.classList.contains("open");
+  }
+  function fechar() {
+    if (!aberto()) return;
+    drawer.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+  }
+  closeBtn.addEventListener("click", fechar);
+  /* "Fale conosco" dentro do painel abre o pop-up e fecha o menu */
+  drawer.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("[data-open-modal]")) fechar();
+  });
+  /* Tocar fora do painel e do botão fecha */
+  document.addEventListener("click", function (e) {
+    if (!mq.matches || !aberto()) return;
+    if (drawer.contains(e.target) || btn.contains(e.target)) return;
+    fechar();
+  }, true); /* captura: fecha mesmo se outro handler parar a propagação */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") fechar();
+  });
+
+  var ticking = false;
+  var scrollAoAbrir = null;
+  function atualizar() {
+    ticking = false;
+    var open = aberto();
+    if (open && scrollAoAbrir === null) scrollAoAbrir = window.scrollY;
+    if (!open) scrollAoAbrir = null;
+    /* Rolar a página com o menu aberto fecha o menu */
+    if (
+      open &&
+      mq.matches &&
+      scrollAoAbrir !== null &&
+      Math.abs(window.scrollY - scrollAoAbrir) > 28
+    ) {
+      fechar();
+      open = false;
+      scrollAoAbrir = null;
+    }
+    var floating = mq.matches && window.scrollY > 120;
+    header.classList.toggle("lz-min", floating && !open);
+    header.classList.toggle("lz-float", floating && open);
+    header.classList.toggle("lz-open", mq.matches && open);
+    if (label) label.textContent = open ? "Fechar" : "Menu";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    if (mq.matches) drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    else drawer.removeAttribute("aria-hidden");
+  }
+  function pedir() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(atualizar);
+    }
+  }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", function () {
+    if (!mq.matches) fechar();
+    pedir();
+  });
+  if (mq.addEventListener)
+    mq.addEventListener("change", function () {
+      if (!mq.matches) fechar();
+      pedir();
+    });
+  new MutationObserver(pedir).observe(drawer, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  atualizar();
 })();
