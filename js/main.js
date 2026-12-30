@@ -5,7 +5,7 @@
    1. Dados centralizados de contato (telefones e WhatsApp) para fácil edição.
    2. Abertura e fechamento do menu mobile responsivo.
    3. Abertura e fechamento da janela modal "Fale conosco".
-   4. Envio dos formulários da Luzitana Ar e Luzitana Assistência direto para
+   4. Envio dos formulários de ar-condicionado e da Luzitana Assistência direto para
       o WhatsApp correto com a mensagem formatada.
    ========================================================================== */
 
@@ -14,7 +14,7 @@
 // ============================================================================
 const CONTATOS_LUZITANA = {
   ar: {
-    nome: "Luzitana Ar",
+    nome: "Ar condicionado",
     telefoneFormatado: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.ar.telefone) || "(51) 3343-2099",
     whatsappNumero: (window.LUZITANA_CONFIG && window.LUZITANA_CONFIG.ar.whatsapp) || "555133432099", // Formato internacional: 55 + DDD + Número
   },
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (tituloAjuda) {
           tituloAjuda.textContent =
             selecaoAjuda.unidade === "ar"
-              ? "Luzitana Ar — Ar-condicionado"
+              ? "Ar condicionado"
               : "Luzitana Assistência — Eletrodomésticos";
         }
         if (problemaAjuda) problemaAjuda.textContent = selecaoAjuda.problema;
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // Todos os botões/links de WhatsApp da Luzitana Ar no portal abrem o
+    // Todos os botões/links de WhatsApp de ar-condicionado no portal abrem o
     // mesmo pop-up (nome + aviso da taxa) antes de ir para o WhatsApp.
     document
       .querySelectorAll('a[href*="wa.me/"]')
@@ -182,12 +182,12 @@ document.addEventListener("DOMContentLoaded", () => {
           event.preventDefault();
           selecaoAjuda = {
             unidade: "ar",
-            problema: "Solicitar um atendimento da Luzitana Ar.",
+            problema: "Solicitar um atendimento de ar-condicionado.",
             tipo: "generico",
           };
           botoesProblema.forEach((btn) => btn.classList.remove("selected"));
           if (tituloAjuda)
-            tituloAjuda.textContent = "Luzitana Ar — Ar-condicionado";
+            tituloAjuda.textContent = "Ar condicionado";
           if (problemaAjuda) problemaAjuda.textContent = selecaoAjuda.problema;
           if (taxaAjuda) taxaAjuda.hidden = false;
           modalAjuda.hidden = false;
@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let linhas;
       if (selecaoAjuda.tipo === "generico") {
         linhas = [
-          `Olá! Meu nome é ${nome}. Gostaria de solicitar um atendimento da Luzitana Ar. ` +
+          `Olá! Meu nome é ${nome}. Gostaria de solicitar um atendimento de ar-condicionado. ` +
             "Estou ciente de que a visita técnica possui uma taxa de R$ 50,00.",
         ];
       } else {
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .value.trim();
 
       const mensagem = [
-        "Olá, Luzitana Ar! Gostaria de solicitar atendimento:",
+        "Olá, Luzitana! Gostaria de solicitar atendimento:",
         `• Nome: ${nome}`,
         `• Telefone: ${telefone}`,
         `• Serviço: ${servico}`,
@@ -413,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "hidden";
     title.textContent =
       u === "ar"
-        ? "Solicitar atendimento — Luzitana Ar"
+        ? "Solicitar atendimento — Ar condicionado"
         : "Solicitar atendimento — Luzitana Assistência";
     fee.hidden = u !== "ar";
     service.innerHTML =
@@ -442,7 +442,7 @@ document.addEventListener("DOMContentLoaded", () => {
     var nome = document.getElementById("uf-name").value.trim();
     var linhas = [
       unidade === "ar"
-        ? "Olá! Gostaria de solicitar um atendimento da Luzitana Ar."
+        ? "Olá! Gostaria de solicitar um atendimento de ar-condicionado."
         : "Olá! Gostaria de solicitar um atendimento da Luzitana Assistência.",
       "Nome: " + nome,
       "Telefone: " + document.getElementById("uf-phone").value.trim(),

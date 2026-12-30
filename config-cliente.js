@@ -10,8 +10,8 @@ window.LUZITANA_CONFIG = {
     email: "felipee.fariass.770@gmail.com", // recebe os orçamentos por e-mail
     telefone: "(51) 3343-2099", // aparece no "Ligue agora" e nos contatos
     whatsapp: "555133432099", // só números: 55 + DDD + número
-    endereco: "Rua Luzitana, 91",
-    enderecoCompleto: "Rua Luzitana, 91 – São João, Porto Alegre – RS, CEP 90520-080",
+    endereco: "Rua Luzitana, 96",
+    enderecoCompleto: "Rua Luzitana, 96 – São João, Porto Alegre – RS, CEP 90520-080",
     instagram: "", // cole o link completo, ex.: https://instagram.com/luzitanaar
     facebook: "", // cole o link completo da página
   },
@@ -45,8 +45,8 @@ window.LUZITANA_CONFIG = {
     ["555133431879", cfg.assistencia.whatsapp],
     /* o e-mail é trocado por unidade em aplicarConfig (cada site
        usa o e-mail da sua unidade, não um valor único) */
-    ["Rua Luzitana, 91 – São João, Porto Alegre – RS, CEP 90520-080", cfg.ar.enderecoCompleto],
-    ["Rua Luzitana, 91", cfg.ar.endereco],
+    ["Rua Luzitana, 96 – São João, Porto Alegre – RS, CEP 90520-080", cfg.ar.enderecoCompleto],
+    ["Rua Luzitana, 96", cfg.ar.endereco],
     ["Rua Luzitana, 22 – São João, Porto Alegre – RS, CEP 90520-080", cfg.assistencia.enderecoCompleto],
     ["Rua Luzitana, 22", cfg.assistencia.endereco],
   ].filter(function (t) {
@@ -56,11 +56,11 @@ window.LUZITANA_CONFIG = {
      mudar a formatação atual dos rodapés/contatos. */
   [
     [
-      "Rua Luzitana, 91 – São João, Porto Alegre – RS, CEP 90520-080",
+      "Rua Luzitana, 96 – São João, Porto Alegre – RS, CEP 90520-080",
       cfg.ar.enderecoCompleto,
       [
-        "Rua Luzitana, 91 – São João, Porto Alegre – RS · CEP 90520-080",
-        "Rua Luzitana, 91 – São João · CEP 90520-080",
+        "Rua Luzitana, 96 – São João, Porto Alegre – RS · CEP 90520-080",
+        "Rua Luzitana, 96 – São João · CEP 90520-080",
       ],
     ],
     [
